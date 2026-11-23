@@ -17,8 +17,8 @@ const Contact = ({ siteConfig }) => {
           Let's build something <em className="italic text-accent">exceptional.</em>
         </h2>
         <p className="mt-6 text-lg text-muted leading-relaxed max-w-md">
-          Interested in collaboration or have a project in mind? Reach out and let's build
-          something exceptional together.
+          Open to full-time, remote, and freelance roles in mobile and full-stack development.
+          Send a message below or email me directly.
         </p>
 
         <a
@@ -49,11 +49,11 @@ const Contact = ({ siteConfig }) => {
       >
         <div>
           <label htmlFor="name" className="eyebrow">Full name</label>
-          <input className={FIELD} type="text" id="name" name="name" autoComplete="name" placeholder="John Doe" required />
+          <input className={FIELD} type="text" id="name" name="name" autoComplete="name" placeholder="Input your name" required />
         </div>
         <div>
           <label htmlFor="email" className="eyebrow">Email address</label>
-          <input className={FIELD} type="email" id="email" name="email" autoComplete="email" placeholder="john@example.com" required />
+          <input className={FIELD} type="email" id="email" name="email" autoComplete="email" placeholder="Input your email" required />
         </div>
         <div>
           <label htmlFor="message" className="eyebrow">Message</label>

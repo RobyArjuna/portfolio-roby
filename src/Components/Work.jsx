@@ -7,25 +7,30 @@ const Work = () => {
   const [nextItems, setNextItems] = useState(6);
   const [portfolios, setPortfolios] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [active, setActive] = useState(null);
   const closeCard = useCallback(() => setActive(null), []);
 
-  useEffect(() => {
-    async function getData() {
-      const { data, error } = await supabase
-        .from('projects')
-        .select('*')
-        .order('id', { ascending: false });
+  const getData = useCallback(async () => {
+    setLoading(true);
+    setFailed(false);
+    const { data, error } = await supabase
+      .from('projects')
+      .select('*')
+      .order('id', { ascending: false });
 
-      if (error) {
-        console.error('Error fetching projects:', error.message);
-      } else {
-        setPortfolios(data || []);
-      }
-      setLoading(false);
+    if (error) {
+      console.error('Error fetching projects:', error.message);
+      setFailed(true);
+    } else {
+      setPortfolios(data || []);
     }
-    getData();
+    setLoading(false);
   }, []);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <section id="projects" className="scroll-mt-16 py-20 sm:py-28 border-b border-line">
@@ -36,7 +41,7 @@ const Work = () => {
             Featured <em className="italic text-accent">projects</em>
           </h2>
         </div>
-        {!loading && (
+        {!loading && !failed && (
           <p className="eyebrow">{String(portfolios.length).padStart(2, '0')} projects</p>
         )}
       </div>
@@ -50,6 +55,17 @@ const Work = () => {
               <div className="h-4 w-full bg-surface-2 mt-4" />
             </div>
           ))}
+        </div>
+      ) : failed ? (
+        <div role="alert" className="border border-line p-8 text-center">
+          <p className="text-muted">Couldn't load projects right now.</p>
+          <button
+            type="button"
+            onClick={getData}
+            className="mt-4 min-h-[44px] px-6 rounded-full border border-ink/20 font-medium hover:border-ink transition-colors"
+          >
+            Try again
+          </button>
         </div>
       ) : (
         <>

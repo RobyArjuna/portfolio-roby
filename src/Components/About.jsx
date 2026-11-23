@@ -1,12 +1,21 @@
 import React from 'react';
 
-const PRACTICES = ['Scrum', 'Agile', 'Clean Code', 'Design Patterns'];
+const PRACTICES = ['Agile / Scrum', 'Clean Architecture', 'MVVM', 'Offline-First', 'REST & GraphQL'];
+
+const STACK = [
+  {
+    area: 'Mobile',
+    items: 'Flutter & Dart (Riverpod, SQLite offline-first, Workmanager, FCM), React Native (Expo), Kotlin & Jetpack Compose',
+  },
+  { area: 'Web', items: 'Laravel, Node.js (Express), React & Next.js, REST & GraphQL APIs' },
+  { area: 'Data', items: 'PostgreSQL, MySQL & SQL Server with stored procedures; SQL reports and BI-ready dashboards' },
+];
 
 const CAPABILITIES = [
   { name: 'Flutter', area: 'Mobile — specialist' },
-  { name: 'React', area: 'Frontend' },
   { name: 'Laravel', area: 'Backend' },
-  { name: 'YOLOv8', area: 'AI & Vision' },
+  { name: 'React', area: 'Frontend' },
+  { name: 'SQL', area: 'Data & Reporting' },
 ];
 
 const About = () => {
@@ -21,28 +30,29 @@ const About = () => {
 
       <div className="md:col-span-8 space-y-12">
         <p className="font-display text-2xl sm:text-3xl leading-snug">
-          Hello! I am Roby Arjuna Wijaya, a developer focused on mobile development, web
-          development, and software engineering, based in Surabaya, Indonesia.
+          Hello! I am Roby Arjuna Wijaya, a Software Engineer focused on mobile and full-stack web
+          development, based in Surabaya, Indonesia, and open to relocation.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-8 text-muted leading-relaxed">
           <p>
-            Currently, I am focused on software development, studying Waterfall and Agile
-            methodologies using the Scrum framework to improve team effectiveness and project flow.
+            I have shipped and maintained production apps on the Play Store and App Store, working
+            remotely and on-site with backend, QA, and product teams in{' '}
+            <span className="text-ink font-medium">Agile / Scrum</span> sprints.
           </p>
           <p>
-            I apply <span className="text-ink font-medium">Clean Code</span> principles to keep code
-            maintainable and understandable, and use{' '}
-            <span className="text-ink font-medium">Design Patterns</span> to solve complex software
-            architecture and state-management challenges.
+            I structure code with <span className="text-ink font-medium">Clean Architecture</span>,{' '}
+            <span className="text-ink font-medium">MVVM</span>, and feature-first modules to keep it
+            maintainable, testable, and easy for teammates to pick up.
           </p>
-          <p className="sm:col-span-2">
-            As a Mobile & Full-Stack Engineer, I craft high-performance cross-platform apps with{' '}
-            <span className="text-ink font-medium">Flutter & Dart</span>, build responsive SPAs with{' '}
-            <span className="text-ink font-medium">React.js & Next.js</span>, architect backends with{' '}
-            <span className="text-ink font-medium">Laravel & Supabase</span>, and engineer real-time
-            computer vision models using <span className="text-ink font-medium">YOLOv8 & OpenCV</span>.
-          </p>
+          <dl className="sm:col-span-2 space-y-3">
+            {STACK.map((s) => (
+              <div key={s.area} className="grid grid-cols-[5rem_1fr] gap-4">
+                <dt className="eyebrow pt-1">{s.area}</dt>
+                <dd>{s.items}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <dl className="grid grid-cols-2 sm:grid-cols-4 border-t border-line">

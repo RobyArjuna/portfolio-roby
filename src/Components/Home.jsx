@@ -3,7 +3,7 @@ import { FiArrowDownRight, FiArrowUpRight } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import myPhoto from '../asset/noformal.png';
 
-const ROLES = ['Mobile Developer', 'Software Engineer', 'Web Developer', 'ML Enthusiast'];
+const ROLES = ['Software Engineer', 'Mobile Developer', 'Full-Stack Developer'];
 
 const Home = ({ siteConfig }) => {
   const githubUrl = siteConfig?.github_url || 'https://github.com/RobyArjuna';
@@ -32,8 +32,8 @@ const Home = ({ siteConfig }) => {
           </p>
 
           <p className="mt-6 text-lg sm:text-xl leading-relaxed max-w-xl">
-            Architecting scalable digital experiences through precision engineering, dynamic
-            integrations, and human-centered design principles.
+            Building production mobile apps with Flutter and React Native (Expo), and full-stack web systems with Laravel,
+            Node.js, and React — from offline-first sync to API-driven dashboards.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
