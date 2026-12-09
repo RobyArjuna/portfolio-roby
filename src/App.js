@@ -6,7 +6,7 @@ import Navbar from './Components/Navbar';
 import Skills from './Components/Skills';
 import Work from './Components/Work';
 import { initScrollReveal } from './utils/cardEffects';
-import { supabase } from './supabaseClient';
+import { getJson } from './api';
 // import { AiChatWidget } from './ai';
 
 function App() {
@@ -17,11 +17,11 @@ function App() {
 
     // Fetched once here and passed down to every section that needs links.
     async function getConfig() {
-      const { data, error } = await supabase.from('site_config').select('*').single();
-      if (error) {
+      try {
+        const data = await getJson('/api/site-config');
+        if (data) setSiteConfig(data);
+      } catch (error) {
         console.error('Error fetching site configuration:', error);
-      } else if (data) {
-        setSiteConfig(data);
       }
     }
     getConfig();
