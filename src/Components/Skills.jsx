@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { supabase } from '../supabaseClient';
+import { getJson } from '../api';
 import { FiCode } from 'react-icons/fi';
 
 const GRID = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-l border-t border-line';
@@ -9,61 +9,21 @@ const Skills = () => {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
-  // Fetch initial skills from Supabase
+  // API returns skills already sorted by `order`
   const getSkills = useCallback(async () => {
     setLoading(true);
     setFailed(false);
-    const { data, error } = await supabase
-      .from('skills')
-      .select('*')
-      .order('order', { ascending: true });
-
-    if (error) {
+    try {
+      setSkills(await getJson('/api/skills'));
+    } catch (error) {
       console.error('Error fetching skills:', error);
       setFailed(true);
-    } else {
-      setSkills(data || []);
     }
     setLoading(false);
   }, []);
 
   useEffect(() => {
     getSkills();
-
-    // Subscribe to Supabase Realtime changes
-    const skillsSubscription = supabase
-      .channel('public:skills')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'skills',
-        },
-        (payload) => {
-          setSkills((prevSkills) => {
-            if (payload.eventType === 'INSERT') {
-              const allSkills = [...prevSkills, payload.new];
-              return allSkills.sort((a, b) => a.order - b.order);
-            }
-            if (payload.eventType === 'UPDATE') {
-              const updatedSkills = prevSkills.map((skill) =>
-                skill.id === payload.new.id ? payload.new : skill
-              );
-              return updatedSkills.sort((a, b) => a.order - b.order);
-            }
-            if (payload.eventType === 'DELETE') {
-              return prevSkills.filter((skill) => skill.id !== payload.old.id);
-            }
-            return prevSkills;
-          });
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(skillsSubscription);
-    };
   }, [getSkills]);
 
   return (

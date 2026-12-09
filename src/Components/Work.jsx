@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { supabase } from '../supabaseClient';
+import { getJson } from '../api';
 import ShowCard, { toTechArray } from './ShowCard';
 
 const Work = () => {
@@ -14,16 +14,12 @@ const Work = () => {
   const getData = useCallback(async () => {
     setLoading(true);
     setFailed(false);
-    const { data, error } = await supabase
-      .from('projects')
-      .select('*')
-      .order('id', { ascending: false });
-
-    if (error) {
+    try {
+      // API returns newest first (id desc)
+      setPortfolios(await getJson('/api/projects'));
+    } catch (error) {
       console.error('Error fetching projects:', error.message);
       setFailed(true);
-    } else {
-      setPortfolios(data || []);
     }
     setLoading(false);
   }, []);
